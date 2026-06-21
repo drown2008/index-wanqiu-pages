@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>玩球直播 · 运动赛事信息平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f7fa;
+            color: #1a2e3b;
+            line-height: 1.6;
+            padding: 0 1rem 2.5rem;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px 28px 20px 20px;
+            box-shadow: 0 8px 28px rgba(18, 85, 96, 0.08);
+            overflow: hidden;
+        }
+
+        /* hero 横幅 —— 杂志专题风格 */
+        .hero {
+            background: linear-gradient(135deg, #0a353f 0%, #1a6b7c 60%, #2ea3b5 100%);
+            padding: 4.5rem 2.5rem 3.8rem;
+            color: white;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: repeating-linear-gradient(90deg, #b7e3e8 0px, #b7e3e8 12px, transparent 12px, transparent 24px);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.13);
+            padding: 0.1rem 0.6rem 0.1rem 0.3rem;
+            border-radius: 32px;
+            backdrop-filter: blur(2px);
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 1.08rem;
+            opacity: 0.85;
+            margin-top: 0.6rem;
+            border-left: 3px solid #8edce6;
+            padding-left: 1rem;
+        }
+
+        .hero .tag-line {
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.18);
+            display: inline-block;
+            padding: 0.3rem 1rem 0.3rem 1rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        /* 三卡片区域 —— 网格卡片 + 蓝绿点缀 */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            padding: 2.8rem 2rem 1.6rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 14px rgba(23, 102, 114, 0.05);
+            padding: 1.8rem 1.2rem 1.8rem 1.2rem;
+            transition: all 0.18s ease;
+            border: 1px solid #e1f0f2;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(35, 122, 135, 0.08);
+            border-color: #a2d5df;
+        }
+
+        .card .card-icon {
+            width: 42px;
+            height: 42px;
+            background: #d7f0f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #1b6877;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 550;
+            color: #144b56;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid #cdecf2;
+            padding-bottom: 0.3rem;
+            display: inline-block;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2b4955;
+            margin-top: 0.5rem;
+        }
+
+        .card .highlight {
+            color: #1d7b8b;
+            font-weight: 500;
+        }
+
+        /* 第三段 + 穿插引用风格 */
+        .inset-block {
+            background: #edf7f9;
+            margin: 0.2rem 2rem 2.2rem 2rem;
+            padding: 1.8rem 2rem;
+            border-radius: 30px;
+            border-left: 6px solid #3bb0c0;
+        }
+
+        .inset-block p {
+            margin-bottom: 0.8rem;
+            font-size: 0.98rem;
+        }
+
+        .inset-block .small-note {
+            font-size: 0.85rem;
+            color: #386e7a;
+            margin-top: 0.2rem;
+            border-top: 1px dashed #b9d9e0;
+            padding-top: 0.6rem;
+        }
+
+        /* 页尾提示 */
+        .footer-note {
+            padding: 1.2rem 2rem 2.2rem;
+            text-align: center;
+            background: #f9fcfd;
+            border-top: 1px solid #d2e9ee;
+        }
+
+        .footer-note p {
+            font-size: 0.98rem;
+            color: #1e4855;
+        }
+
+        .footer-note a {
+            color: #0d697b;
+            font-weight: 550;
+            text-decoration: none;
+            border-bottom: 2px solid #a7d7e1;
+            transition: 0.15s;
+        }
+
+        .footer-note a:hover {
+            color: #0b4f5e;
+            border-bottom-color: #0b4f5e;
+        }
+
+        .faq-mini {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 2.2rem;
+            margin-top: 1.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #d2e5ea;
+            font-size: 0.85rem;
+            color: #2e5f6b;
+        }
+
+        .faq-mini span {
+            background: #e0f1f5;
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        /* 移动端响应 */
+        @media (max-width: 700px) {
+            .hero {
+                padding: 3rem 1.5rem 2.5rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+                padding: 2rem 1.2rem 1rem;
+            }
+            .inset-block {
+                margin: 0 1rem 1.5rem 1rem;
+                padding: 1.5rem 1.2rem;
+            }
+            .footer-note {
+                padding: 1rem 1rem 2rem;
+            }
+            .faq-mini {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .hero p {
+                font-size: 0.95rem;
+                border-left-width: 2px;
+                padding-left: 0.6rem;
+            }
+            .card {
+                padding: 1.3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 杂志式横幅 -->
+    <div class="hero">
+        <h1>赛事视野 · <span>玩球直播</span></h1>
+        <p>聚合赛事信息，关注运动现场的动态与脉络。以简洁可靠的方式连接观赛需求，提供实时的赛程与内容索引。</p>
+        <div class="tag-line">⚡ 专题 · 运动信息平台</div>
+    </div>
+
+    <!-- 三段自然介绍 —— 杂志卡片网格 -->
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>站点背景</h3>
+            <p><span class="highlight">玩球直播</span> 定位于运动赛事的信息聚合与导览，并非赛事转播方，而是围绕比赛日程、球队动态、数据参考等维度，为球迷搭建一个清晰的索引窗口。平台内容来源于公开赛事资料与授权合作，力求中立准确。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔍</div>
+            <h3>可信说明</h3>
+            <p>所有赛程时间、对阵信息均标注来源参考，不编造虚假赛事。页面使用结构化呈现，方便用户快速定位感兴趣的运动项目。团队持续完善信息核实流程，减少误差。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>使用场景</h3>
+            <p>无论是日常关注五大联赛、篮球季后赛，还是小众赛事如手球、橄榄球，都能在此找到整理后的导航。适合赛前查阅时间，赛后回顾结果。移动端自适应，随时打开即用。</p>
+        </div>
+    </div>
+
+    <!-- 穿插接续段落 —— 知识型语气 背景说明延展 -->
+    <div class="inset-block">
+        <p>从观赛习惯来看，多数球迷需要的不只是直播地址，更是赛程的<span style="background: #d1edf2; padding: 0.1rem 0.3rem;">提前感知</span>与<span style="background: #d1edf2; padding: 0.1rem 0.3rem;">跨联赛比较</span>。因此，玩球直播将信息按照联赛与日期双重维度排列，避免信息过载。例如，欧洲足球与 NBA 季后赛可能在同一界面中平行展示，用户可自由切换关注焦点。</p>
+        <p>此外，页面不嵌入第三方广告弹窗，也不收集隐私数据做个性化推送。所有链接指向赛事官方或合作数据商，保持导航的纯粹性。对于热门赛事，也会标注版权归属，尊重转播权利。</p>
+        <div class="small-note">💡 说明：本平台不提供任何形式的非法流媒体或盗播链接，赛程信息仅供参考，以实际官方公告为准。</div>
+    </div>
+
+    <!-- 页尾访问提示 包含严格文本“玩球直播” -->
+    <div class="footer-note">
+        <p>如果你希望快速了解近期赛事安排，可以随时通过 <a href="https://index-wanqiu.com">玩球直播</a> 查看整理好的赛历与球队近况。页面保持每日更新，重要场次提前标注。</p>
+        <div class="faq-mini">
+            <span>❓ 赛程覆盖哪些联赛？</span>
+            <span>✅ 主要欧洲足球、NBA、CBA、网球大满贯、电竞项目</span>
+            <span>🕒 更新时间：每日 08:00 与 18:00</span>
+        </div>
+        <div style="margin-top: 1rem; font-size: 0.75rem; color: #587e88; border-top: 1px dotted #c4dce2; padding-top: 0.6rem;">
+            © 信息聚合 · 非官方赛事平台 · 仅供浏览参考
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
